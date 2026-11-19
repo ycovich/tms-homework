@@ -1,0 +1,182 @@
+version: "2"
+run:
+  build-tags: [integrations]
+  modules-download-mode: readonly
+  tests: true
+linters:
+  enable:
+    - asasalint
+    - bidichk
+    - contextcheck
+    - depguard
+    - dogsled
+    - durationcheck
+    - goconst
+    - gocritic
+    - gosec
+    - importas
+    - makezero
+    - misspell
+    - nakedret
+    - nilnil
+    - nlreturn
+    - noctx
+    - prealloc
+    - predeclared
+    - reassign
+    - revive
+    - rowserrcheck
+    - thelper
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - whitespace
+    - wsl_v5
+  settings:
+    depguard:
+      rules:
+        banned:
+          deny:
+            - pkg: go.uber.org/fx
+              desc: wire dependencies by hand in cmd/market
+            - pkg: github.com/jmoiron/sqlx
+              desc: use pgx directly
+            - pkg: github.com/sirupsen/logrus
+              desc: use log/slog
+            - pkg: github.com/pkg/errors
+              desc: use fmt.Errorf with %w
+    errcheck:
+      disable-default-exclusions: true
+      check-type-assertions: true
+      check-blank: true
+      exclude-functions:
+        - (*strings.Builder).WriteString
+        - (*strings.Builder).WriteRune
+        - (*strings.Builder).WriteByte
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+      settings:
+        shadow:
+          strict: true
+    nilnil:
+      checked-types: [ptr, func, iface, map, chan]
+    prealloc:
+      simple: true
+      range-loops: true
+      for-loops: true
+    revive:
+      confidence: 0.1
+      severity: error
+      enable-all-rules: true
+      rules:
+        - name: add-constant
+          arguments:
+            - allowFloats: 0.0,1.0
+              allowInts: 0,1,2
+              allowStrs: '""'
+              maxLitCount: "10"
+        - name: argument-limit
+          arguments: [5]
+        - name: function-result-limit
+          arguments: [3]
+        - name: var-naming
+          arguments:
+            - []
+            - []
+            - - skip-package-name-collision-with-go-std: true
+        - name: cognitive-complexity
+          disabled: true
+        - name: cyclomatic
+          disabled: true
+        - name: function-length
+          disabled: true
+        - name: line-length-limit
+          disabled: true
+        - name: max-public-structs
+          disabled: true
+        - name: file-header
+          disabled: true
+        - name: file-length-limit
+          disabled: true
+        - name: modifies-parameter
+          disabled: true
+        - name: use-errors-new
+          disabled: true
+        - name: import-alias-naming
+          disabled: true
+        - name: banned-characters
+          disabled: true
+        - name: unused-receiver
+          disabled: true
+        - name: flag-parameter
+          disabled: true
+        - name: confusing-results
+          disabled: true
+        - name: enforce-switch-style
+          disabled: true
+        - name: enforce-map-style
+          disabled: true
+        - name: enforce-slice-style
+          disabled: true
+        - name: enforce-repeated-arg-type-style
+          disabled: true
+        - name: optimize-operands-order
+          disabled: true
+        - name: struct-tag
+          arguments: [json,inline]
+        - name: string-format
+          arguments:
+            - - fmt.Errorf[0]
+              - /(^|[^\.!?])$/
+              - must not end in punctuation
+    rowserrcheck:
+      packages:
+        - github.com/jackc/pgx/v5
+    staticcheck:
+      checks: [all]
+    unparam:
+      check-exported: true
+    wsl_v5:
+      allow-first-in-block: true
+      allow-whole-block: false
+      branch-max-lines: 2
+      enable: [err]
+      disable: [assign, decl]
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - std-error-handling
+    rules:
+      - path: /test/
+        linters: [revive]
+        text: "add-constant|unchecked-type-assertion|redundant-test-main-exit"
+      - path: /test/
+        linters: [contextcheck]
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+  settings:
+    gci:
+      sections:
+        - standard
+        - prefix(market)
+        - default
+      custom-order: true
+    gofumpt:
+      module-path: market
+    gofmt:
+      simplify: true
+      rewrite-rules:
+        - pattern: interface{}
+          replacement: any
+        - pattern: a[b:len(a)]
+          replacement: a[b:]

@@ -1,0 +1,8 @@
+package model
+
+type Page struct {
+	Number int
+	Size   int
+}
+
+func (p Page) Offset() int { return p.Number * p.Size }

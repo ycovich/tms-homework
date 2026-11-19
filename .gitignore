@@ -2,3 +2,4 @@
 *.log
 .idea
 .temp
+L*/tasks/task_*/solution/
