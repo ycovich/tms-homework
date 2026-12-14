@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package currency.v1;
+
+option go_package = "task1/gen/currency/v1;currencyv1";
+
+enum Currency {
+  CURRENCY_UNSPECIFIED = 0;
+  CURRENCY_PLN = 1;
+  CURRENCY_EUR = 2;
+  CURRENCY_USD = 3;
+}
+
+message ConvertRequest {
+  int64 amount = 1;
+  Currency from_currency = 2;
+  Currency to_currency = 3;
+}
+
+message ConvertResponse {
+  int64 converted_amount = 1;
+  double exchange_rate = 2;
+}
+
+service CurrencyService {
+  rpc Convert(ConvertRequest) returns (ConvertResponse);
+}
