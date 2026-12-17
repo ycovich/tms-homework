@@ -53,7 +53,7 @@ make lint    # golangci-lint
 
 ```
 cmd/market            main: настройки → базы → миграции → сервисы → HTTP; плавная остановка
-internal/api/http     HTTP: маршруты, разбор запроса, ответы, middleware (транспорты лежат в api/*: gRPC добавится рядом)
+internal/api/http     HTTP: маршруты, разбор запроса, ответы, middleware
 internal/service/*    бизнес-правила; каждый сервис объявляет interface нужного ему хранилища
 internal/storage/postgres/*   SQL, один репозиторий на сущность и отчёты
 internal/storage/mongodb/*    отзывы в MongoDB — те же методы, что у PostgreSQL
